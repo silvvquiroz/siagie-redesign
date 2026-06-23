@@ -1,0 +1,100 @@
+{
+  "guides": [
+    {
+      "name": "SIAGIE",
+      "tokens": {
+        "colors": {
+          "brand-primary": "#2a632d",
+          "brand-secondary": "#4aa35a",
+          "accent-info": "#356e95",
+          "neutral": "#4b5563",
+          "success": "#2e7d32",
+          "warning": "#b7791f",
+          "danger": "#c62828"
+        },
+        "typography": {
+          "display": {
+            "family": "Inter",
+            "size": "3rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "page-title": {
+            "family": "Inter",
+            "size": "2rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          },
+          "section-title": {
+            "family": "Inter",
+            "size": "1.5rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          },
+          "card-title": {
+            "family": "Inter",
+            "size": "1.25rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "field-label": {
+            "family": "Inter",
+            "size": "0.875rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "body": {
+            "family": "Inter",
+            "size": "1rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "body-small": {
+            "family": "Inter",
+            "size": "0.875rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "table-text": {
+            "family": "Inter",
+            "size": "0.875rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "button": {
+            "family": "Inter",
+            "size": "0.875rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "navigation": {
+            "family": "Inter",
+            "size": "0.9375rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "caption": {
+            "family": "Inter",
+            "size": "0.75rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          },
+          "overline": {
+            "family": "Inter",
+            "size": "0.75rem",
+            "url": "https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          }
+        },
+        "spacing": {
+          "space-1": "4px",
+          "space-2": "8px",
+          "space-3": "12px",
+          "space-4": "16px",
+          "space-6": "24px",
+          "space-8": "32px",
+          "space-12": "48px",
+          "space-16": "64px"
+        },
+        "radius": {
+          "radius-sm": "4px",
+          "radius-md": "8px",
+          "radius-lg": "12px",
+          "radius-full": "9999px"
+        }
+      },
+      "designInstructions": "This design system is intended for a government educational management platform used by school administrators, teachers and educational authorities.\n\nCore design principles:\n* Clearly distinguish interactive elements from non-interactive content.\n* Primary actions must always be visually prominent and easy to identify.\n* Important functions should be discoverable without excessive navigation.\n* Prioritize the most frequently used tasks on each screen.\n* Organize information using clear visual hierarchy and logical grouping.\n* Maintain a consistent visual language across all modules and workflows.\n* Use terminology that matches the user's mental model and educational administration processes.\n* Prefer clear and descriptive labels over technical or ambiguous terms.\n* Ensure all interface elements are fully visible and properly displayed without truncation, overlap or distortion.\n\nNavigation guidelines:\n* Users should always know where they are within the system.\n* Provide clear navigation paths to move forward, backward or exit a process.\n* Minimize the need to open new windows or interrupt workflows.\n* Keep navigation patterns consistent across modules.\n* Include quick access to frequently used functions.\n* Support global search for finding modules, actions and records efficiently.\n\nForm design guidelines:\n* Provide clear instructions before users begin entering information.\n* Explain required fields and validation requirements.\n* Preserve entered data whenever possible to prevent accidental loss.\n* Group related fields together.\n* Break complex forms into manageable sections.\n* Display validation messages in clear, user-friendly language.\n* Always indicate what action is required to resolve an error.\n\nContent and messaging:\n* Use simple, direct and consistent language.\n* Avoid technical jargon unless required by regulations.\n* Error messages should explain both the problem and the solution.\n* Success messages should confirm the completed action.\n* Informational messages should help users make decisions confidently.\n\nAccessibility and readability:\n* Use readable typography and sufficient contrast in all modules.\n* Ensure users with low vision can identify actions and content easily.\n* Never rely solely on color to communicate status or meaning.\n* Maintain clear focus states and keyboard accessibility.\n* Prioritize readability over visual decoration.\n\nLayout and structure:\n* Distribute content evenly to reduce visual clutter.\n* Avoid overcrowded screens.\n* Use whitespace to separate information groups.\n* Prioritize essential information and actions above secondary content.\n* Design screens to support long administrative work sessions with minimal cognitive load.\n\nSupport and assistance:\n* Contextual help should always be accessible.\n* Users should be able to understand what to do next without external training.\n* Provide guidance for complex processes and uncommon tasks.\n\nOverall experience:\nThe platform should feel professional, trustworthy, predictable, accessible and efficient. Every design decision should reduce user effort, improve task completion speed and support educational administration workflows.",
+      "id": "style_f7be2ccd986e",
+      "created": "2026-06-22T04:00:07.547Z",
+      "modified": "2026-06-22T04:05:20.485Z"
+    }
+  ]
+}

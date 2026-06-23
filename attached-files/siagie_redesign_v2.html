@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAGIE — Rediseño v2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --g900:#0d3318;--g800:#145228;--g700:#1a6b35;--g600:#2d8a4e;--g500:#3da664;
+    --g400:#5fc27f;--g300:#8dd9a4;--g200:#beeece;--g100:#e0f5e8;--g50:#f2fbf5;
+    --amber:#ef9f27;--red:#e24b4a;--blue:#378add;--blue100:#e6f1fb;
+    --bg:#f5f7f5;--surface:#fff;--surface2:#f0f4f1;
+    --border:#d6e4d9;--border2:#b0ccb8;
+    --tp:#0d1f12;--ts:#4a6654;--tm:#7a9a84;
+    --rsm:6px;--rmd:10px;--rlg:16px;--rxl:22px;
+    --sw:220px;--hh:64px;--tr:0.18s cubic-bezier(0.4,0,0.2,1);
+    font-family:'DM Sans',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tp);font-size:14px;line-height:1.6;min-height:100vh}
+  .screen{display:none;min-height:100vh}
+  .screen.active{display:flex;flex-direction:column}
+  .screen.app-screen{flex-direction:row}
+
+  /* LANDING */
+  #sl{background:linear-gradient(155deg,var(--g900) 0%,var(--g700) 60%,var(--g500) 100%);min-height:100vh;display:flex;flex-direction:column}
+  .lh{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid rgba(255,255,255,0.1)}
+  .lg{display:flex;align-items:center;gap:14px}
+  .lm{width:44px;height:44px;background:white;border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--g700);letter-spacing:-1px}
+  .lt h1{font-size:22px;font-weight:600;color:white;letter-spacing:1px;text-transform:uppercase}
+  .lt p{font-size:11px;color:rgba(255,255,255,0.65);font-weight:300;margin-top:1px}
+  .lb{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1200px;margin:0 auto;padding:60px 48px;width:100%;align-items:center}
+  .lhero h2{font-size:46px;font-weight:300;color:white;line-height:1.2;letter-spacing:-1px;margin-bottom:16px}
+  .lhero h2 strong{font-weight:600}
+  .lhero p{font-size:16px;color:rgba(255,255,255,0.7);max-width:400px;margin-bottom:36px;line-height:1.8}
+  .lcard{background:var(--surface);border-radius:var(--rxl);padding:36px;max-width:380px;width:100%;margin-left:auto;box-shadow:0 40px 80px rgba(0,0,0,0.3)}
+  .lcard h3{font-size:18px;font-weight:600;color:var(--tp);margin-bottom:6px}
+  .lcard p.sub{font-size:13px;color:var(--ts);margin-bottom:28px}
+  .ff{margin-bottom:18px}
+  .ff label{display:block;font-size:12px;font-weight:500;color:var(--ts);margin-bottom:6px;letter-spacing:0.3px;text-transform:uppercase}
+  .ff input,.ff select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--rmd);font-size:14px;font-family:inherit;color:var(--tp);background:var(--surface);transition:border-color var(--tr);outline:none}
+  .ff input:focus,.ff select:focus{border-color:var(--g500)}
+  .fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bprim{width:100%;padding:13px;background:var(--g700);color:white;font-family:inherit;font-size:14px;font-weight:500;border:none;border-radius:var(--rmd);cursor:pointer;transition:background var(--tr),transform var(--tr)}
+  .bprim:hover{background:var(--g800);transform:translateY(-1px)}
+  .lstats{display:flex;gap:32px;margin-top:48px}
+  .sn{font-size:28px;font-weight:600;color:white}
+  .sl2{font-size:12px;color:rgba(255,255,255,0.55);margin-top:2px}
+  .lfoot{padding:16px 48px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between}
+  .lfoot p{font-size:12px;color:rgba(255,255,255,0.4)}
+
+  /* SIDEBAR */
+  .sidebar{width:var(--sw);background:var(--g900);min-height:100vh;display:flex;flex-direction:column;position:sticky;top:0;flex-shrink:0}
+  .sl3{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+  .sl3 .mk{width:34px;height:34px;background:var(--g500);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white}
+  .sl3 .br{font-size:16px;font-weight:600;color:white;letter-spacing:0.5px}
+  .sl3 .yr{font-size:11px;color:var(--g400);margin-top:1px}
+  .ssch{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .ssch .sn2{font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);line-height:1.4}
+  .ssch .sm{font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px}
+  .snav{flex:1;padding:12px 0;overflow-y:auto}
+  .nsl{padding:10px 18px 6px;font-size:10px;font-weight:600;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase}
+  .ni{display:flex;align-items:center;gap:10px;padding:10px 18px;color:rgba(255,255,255,0.6);cursor:pointer;transition:all var(--tr);font-size:13.5px;position:relative}
+  .ni:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9)}
+  .ni.active{background:rgba(255,255,255,0.1);color:white}
+  .ni.active::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--g400);border-radius:0 3px 3px 0}
+  .ni svg{width:18px;height:18px;flex-shrink:0;opacity:0.8}
+  .ni.active svg{opacity:1}
+  .nbadge{margin-left:auto;background:var(--amber);color:white;font-size:10px;font-weight:600;padding:1px 6px;border-radius:20px;min-width:18px;text-align:center}
+  .suser{padding:14px 18px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+  .ua{width:34px;height:34px;background:var(--g600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:white;flex-shrink:0}
+  .un{font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ur{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px}
+  .lob{color:rgba(255,255,255,0.3);cursor:pointer;font-size:18px;padding:4px;border-radius:4px;transition:color var(--tr)}
+  .lob:hover{color:rgba(255,255,255,0.7)}
+
+  /* MAIN */
+  .main-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{height:var(--hh);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:16px;flex-shrink:0;position:sticky;top:0;z-index:10}
+  .tbc{flex:1}
+  .tbc .pt{font-size:16px;font-weight:600;color:var(--tp)}
+  .tbc .pp{font-size:12px;color:var(--tm);margin-top:1px}
+  .tba{display:flex;align-items:center;gap:10px}
+  .icb{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--rmd);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ts);transition:all var(--tr);font-size:16px;position:relative}
+  .icb:hover{border-color:var(--g400);color:var(--g700);background:var(--g50)}
+  .nd{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--amber);border-radius:50%;border:1.5px solid white}
+  .tsrch{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rmd);padding:0 12px;width:220px;height:36px;color:var(--tm);font-size:13px}
+  .tsrch input{background:none;border:none;outline:none;font-size:13px;font-family:inherit;color:var(--tp);flex:1}
+  .content{flex:1;padding:28px 32px;overflow-y:auto}
+
+  /* PANELS */
+  .panel{display:none}.panel.active{display:block}
+
+  /* CARDS */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:24px}
+  .card+.card{margin-top:16px}
+  .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .ct{font-size:15px;font-weight:600;color:var(--tp)}
+  .cs{font-size:12px;color:var(--tm);margin-top:2px}
+
+  /* STATS */
+  .sr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  .sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:18px 20px}
+  .ci{width:36px;height:36px;border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+  .ci.g{background:var(--g100);color:var(--g700)}.ci.a{background:#fef3cd;color:#c47b00}.ci.b{background:var(--blue100);color:#185fa5}.ci.r{background:#fceaea;color:#a32d2d}
+  .sv{font-size:26px;font-weight:600;color:var(--tp);line-height:1}
+  .sl4{font-size:12px;color:var(--tm);margin-top:4px}
+
+  /* GRID */
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  /* ACTION TILES */
+  .at{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .ati{border:1px solid var(--border);border-radius:var(--rlg);padding:20px;cursor:pointer;transition:all var(--tr);background:var(--surface);text-align:left}
+  .ati:hover{border-color:var(--g400);background:var(--g50);transform:translateY(-2px)}
+  .ati .ti{width:40px;height:40px;background:var(--g100);border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--g700);margin-bottom:12px}
+  .ati h4{font-size:13.5px;font-weight:600;color:var(--tp);margin-bottom:4px}
+  .ati p{font-size:12px;color:var(--tm);line-height:1.5}
+
+  /* TABLE */
+  .dt{width:100%;border-collapse:collapse;font-size:13px}
+  .dt th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);background:var(--surface2)}
+  .dt td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--tp);vertical-align:middle}
+  .dt tr:last-child td{border-bottom:none}
+  .dt tr:hover td{background:var(--surface2)}
+
+  /* BADGES */
+  .badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:500}
+  .bg{background:var(--g100);color:var(--g800)}.ba{background:#fef3cd;color:#7a4e00}.br2{background:#fceaea;color:var(--red)}.bb{background:var(--blue100);color:#0c447c}.bgr{background:#f0f0f0;color:#555}
+
+  /* FORM */
+  .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+  .ffu{grid-column:1/-1}
+  .fm{display:flex;flex-direction:column;gap:5px}
+  .fm label{font-size:12px;font-weight:500;color:var(--ts);text-transform:uppercase;letter-spacing:0.3px}
+  .fm input,.fm select,.fm textarea{padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--rmd);font-size:13.5px;font-family:inherit;color:var(--tp);background:var(--surface);outline:none;transition:border-color var(--tr)}
+  .fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--g500)}
+  .fm textarea{resize:vertical;min-height:80px}
+  .rs{color:var(--red);margin-left:2px}
+  .fm input[readonly]{background:var(--surface2)}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--rmd);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;border:none;transition:all var(--tr);line-height:1}
+  .bg2{background:var(--g700);color:white}.bg2:hover{background:var(--g800);transform:translateY(-1px)}
+  .bo{background:white;color:var(--tp);border:1px solid var(--border)}.bo:hover{border-color:var(--g500);color:var(--g700)}
+  .bd{background:#fceaea;color:var(--red);border:1px solid #f5c1c1}.bd:hover{background:#f7c1c1}
+  .bsm{padding:6px 12px;font-size:12px}
+
+  /* SECTION HEAD */
+  .shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .shead h2{font-size:18px;font-weight:600;color:var(--tp)}
+  .shead p{font-size:13px;color:var(--tm);margin-top:3px}
+
+  /* SEARCH */
+  .sfr{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .sb{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rmd);padding:0 12px;height:38px;flex:1}
+  .sb input{border:none;outline:none;font-size:13.5px;font-family:inherit;flex:1;background:none;color:var(--tp)}
+  .sb span{font-size:16px;color:var(--tm)}
+  .fsel{padding:0 12px;height:38px;border:1px solid var(--border);border-radius:var(--rmd);font-size:13px;font-family:inherit;color:var(--tp);background:var(--surface);outline:none}
+
+  /* TABS */
+  .tr2{display:flex;gap:2px;margin-bottom:20px;border-bottom:1px solid var(--border)}
+  .tb{padding:10px 18px;font-size:13.5px;font-family:inherit;color:var(--tm);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all var(--tr);font-weight:400}
+  .tb.active{color:var(--g700);border-bottom-color:var(--g600);font-weight:500}
+  .tb:hover:not(.active){color:var(--tp)}
+  .tp2{display:none}.tp2.active{display:block}
+
+  /* SUB PILLS */
+  .sp{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .spi{padding:6px 16px;border-radius:20px;font-size:12.5px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--ts);cursor:pointer;transition:all var(--tr);font-family:inherit}
+  .spi.active{background:var(--g700);color:white;border-color:var(--g700)}
+  .spi:hover:not(.active){border-color:var(--g400);color:var(--g700)}
+
+  /* STEP */
+  .step-row{display:flex;align-items:center;gap:0;margin-bottom:28px}
+  .step{display:flex;align-items:center;flex:1;position:relative}
+  .step:last-child{flex:0}
+  .step-circle{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:var(--surface2);color:var(--tm);border:2px solid var(--border);flex-shrink:0;z-index:1}
+  .step.done .step-circle{background:var(--g600);color:white;border-color:var(--g600)}
+  .step.active .step-circle{background:white;color:var(--g700);border-color:var(--g600)}
+  .step-label{font-size:11px;color:var(--tm);margin-left:8px;white-space:nowrap}
+  .step.active .step-label,.step.done .step-label{color:var(--g700)}
+  .step.active .step-label{font-weight:500}
+  .step-line{flex:1;height:2px;background:var(--border);margin:0 8px}
+  .step.done .step-line{background:var(--g400)}
+
+  /* PROGRESS */
+  .pb{height:6px;background:var(--surface2);border-radius:10px;overflow:hidden}
+  .pf{height:100%;background:var(--g600);border-radius:10px}
+
+  /* UPLOAD */
+  .uz{border:2px dashed var(--border2);border-radius:var(--rlg);padding:36px;text-align:center;cursor:pointer;transition:all var(--tr);background:var(--surface2)}
+  .uz:hover{border-color:var(--g500);background:var(--g50)}
+  .uz .ui{font-size:36px;color:var(--tm);margin-bottom:10px}
+  .uz h4{font-size:15px;font-weight:500;color:var(--tp);margin-bottom:6px}
+  .uz p{font-size:12.5px;color:var(--tm)}
+
+  /* ATTENDANCE */
+  .ar{display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .ar:last-child{border-bottom:none}
+  .si{display:flex;align-items:center;gap:10px}
+  .sav{width:32px;height:32px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--g700);flex-shrink:0}
+  .snm{font-size:13px;font-weight:500;color:var(--tp)}
+  .scd{font-size:11px;color:var(--tm)}
+  .ao{display:flex;gap:6px}
+  .ab{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:white;cursor:pointer;transition:all var(--tr);font-family:inherit}
+  .ab.present{border-color:var(--g400);background:var(--g100);color:var(--g700)}
+  .ab.absent{border-color:#f5c1c1;background:#fceaea;color:var(--red)}
+  .ab.late{border-color:#fce8b0;background:#fef3cd;color:#7a4e00}
+
+  /* CALENDAR */
+  .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .ch2{font-size:11px;font-weight:600;text-align:center;color:var(--tm);padding:6px 0}
+  .cd{aspect-ratio:1;border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:background var(--tr)}
+  .cd:hover{background:var(--g100)}.cd.today{background:var(--g700);color:white;font-weight:600}
+  .cd.has-att{position:relative}.cd.has-att::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--g500)}
+  .cd.off{color:var(--tm)}.cd.empty{visibility:hidden}
+
+  /* CERT */
+  .cc{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
+  .cb{height:6px;background:linear-gradient(90deg,var(--g700),var(--g400))}
+
+  /* WELCOME */
+  .wb{background:var(--g900);border-radius:var(--rlg);padding:22px 28px;display:flex;align-items:center;gap:24px;margin-bottom:24px;overflow:hidden;position:relative}
+  .wb::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:rgba(255,255,255,0.04);border-radius:50%}
+  .wb h2{font-size:17px;font-weight:600;color:white}
+  .wb p{font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px}
+  .wba{margin-left:auto;display:flex;gap:8px;position:relative;z-index:1}
+  .wbo{padding:8px 16px;border-radius:var(--rmd);font-size:12.5px;font-weight:500;border:none;cursor:pointer;font-family:inherit;transition:all var(--tr)}
+  .wbo.o{background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.2)}.wbo.o:hover{background:rgba(255,255,255,0.2)}
+  .wbo.s{background:var(--g500);color:white}.wbo.s:hover{background:var(--g400)}
+
+  /* NOTIF */
+  .nl{display:flex;flex-direction:column;gap:12px}
+  .ni2{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rmd);transition:background var(--tr)}
+  .ni2:hover{background:var(--g50)}
+  .nio{width:36px;height:36px;border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .nio.info{background:var(--blue100);color:#185fa5}.nio.warn{background:#fef3cd;color:#c47b00}.nio.ok{background:var(--g100);color:var(--g700)}
+  .nt .title{font-size:13.5px;font-weight:500;color:var(--tp)}.nt .time{font-size:11.5px;color:var(--tm);margin-top:3px}
+
+  /* ACTIVITY */
+  .af{display:flex;flex-direction:column}
+  .ai{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .ai:last-child{border-bottom:none}
+  .ad{width:8px;height:8px;border-radius:50%;background:var(--g400);margin-top:6px;flex-shrink:0}
+  .at2{font-size:13px;color:var(--tp)}
+  .at3{font-size:11.5px;color:var(--tm);margin-top:2px}
+
+  /* HORARIO */
+  .hor-grid{display:grid;grid-template-columns:80px repeat(5,1fr);gap:0;border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
+  .hor-cell{padding:10px 8px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12px;text-align:center}
+  .hor-cell:last-child{border-right:none}
+  .hor-header{background:var(--surface2);font-weight:600;font-size:11px;color:var(--ts);text-transform:uppercase;letter-spacing:0.4px}
+  .hor-time{background:var(--surface2);font-size:11px;color:var(--tm);font-weight:500}
+  .hor-subject{background:var(--g50);color:var(--g800);font-size:11.5px;font-weight:500;line-height:1.4}
+  .hor-empty{background:var(--surface);color:var(--tm)}
+
+  /* TOAST */
+  #toast{position:fixed;bottom:24px;right:24px;background:var(--g800);color:white;padding:12px 20px;border-radius:var(--rmd);font-size:13.5px;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(20px);opacity:0;transition:all 0.3s ease;z-index:1000;display:flex;align-items:center;gap:8px}
+  #toast.show{transform:translateY(0);opacity:1}
+
+  /* INFO BOX */
+  .infobox{background:var(--blue100);border:1px solid #b5d4f4;border-radius:var(--rmd);padding:12px 16px;font-size:13px;color:#0c447c;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+
+  /* DIVIDER LABEL */
+  .divlbl{font-size:13px;font-weight:600;color:var(--g700);margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="sl" class="screen active">
+  <div class="lh">
+    <div class="lg"><div class="lm">S</div><div class="lt"><h1>SIAGIE</h1><p>Sistema de Información de Apoyo a la Gestión de la Institución Educativa</p></div></div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:var(--rmd);padding:8px 14px;color:white;font-size:12px">🇵🇪 Ministerio de Educación</div>
+  </div>
+  <div class="lb">
+    <div class="lhero">
+      <h2>Gestión educativa<br><strong>inteligente y simple</strong></h2>
+      <p>Plataforma integral para la administración de instituciones educativas públicas del Perú.</p>
+      <div class="lstats">
+        <div><div class="sn">+65K</div><div class="sl2">Instituciones educativas</div></div>
+        <div><div class="sn">+8M</div><div class="sl2">Estudiantes registrados</div></div>
+        <div><div class="sn">2026</div><div class="sl2">Año escolar activo</div></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;width:100%">
+      <div class="lcard">
+        <h3>Iniciar sesión</h3><p class="sub">Ingresa tus credenciales SIAGIE</p>
+        <div class="fr">
+          <div class="ff"><label>Tipo de usuario</label><select><option>Director</option><option>Docente</option></select></div>
+          <div class="ff"><label>Año escolar</label><select><option>2026</option><option>2025</option></select></div>
+        </div>
+        <div class="ff"><label>Usuario</label><input value="qmontoya"></div>
+        <div class="ff"><label>Contraseña</label><input type="password" value="••••••••"></div>
+        <button class="bprim" onclick="goApp()">Ingresar al sistema →</button>
+        <div style="display:flex;justify-content:space-between;margin-top:16px"><a href="#" style="font-size:12px;color:var(--g600);text-decoration:none">¿Olvidaste tu contraseña?</a><a href="#" style="font-size:12px;color:var(--g600);text-decoration:none">Ayuda</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="lfoot"><p>© 2026 MINEDU – SIAGIE. Todos los derechos reservados.</p></div>
+</div>
+
+<!-- APP -->
+<div id="screen-app" class="screen app-screen">
+  <aside class="sidebar">
+    <div class="sl3"><div class="mk">S</div><div><div class="br">SIAGIE</div><div class="yr">Año escolar 2026</div></div></div>
+    <div class="ssch"><div class="sn2">I.E. 0 20147 Eladio Hurtado Vicente</div><div class="sm">Secundaria · UGEL 08 Cañete</div></div>
+    <nav class="snav">
+      <div class="nsl">Principal</div>
+      <div class="ni active" onclick="showPanel('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Inicio</div>
+      <div class="ni" onclick="showPanel('admin')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Administración IE</div>
+      <div class="nsl">Gestión</div>
+      <div class="ni" onclick="showPanel('personal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>Personal</div>
+      <div class="ni" onclick="showPanel('estudiantes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Estudiantes</div>
+      <div class="ni" onclick="showPanel('matricula')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Matrícula</div>
+      <div class="ni" onclick="showPanel('asistencia')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Asistencia<span class="nbadge">!</span></div>
+      <div class="ni" onclick="showPanel('calificaciones')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Calificaciones</div>
+      <div class="nsl">Recursos</div>
+      <div class="ni" onclick="showPanel('materiales')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Materiales</div>
+      <div class="ni" onclick="showPanel('certificado')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M8 12L6 22l6-2 6 2-2-10"/></svg>Mi Certificado</div>
+      <div class="ni" onclick="showPanel('reportes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reportes</div>
+    </nav>
+    <div class="suser"><div class="ua">QM</div><div style="flex:1;overflow:hidden"><div class="un">Quiroz Montoya, L.A.</div><div class="ur">Director</div></div><div class="lob" onclick="goLanding()">⏏</div></div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="tbc"><div class="pt" id="page-title">Inicio</div><div class="pp" id="page-path">SIAGIE · Año escolar 2026</div></div>
+      <div class="tba">
+        <div class="tsrch"><span>🔍</span><input type="text" placeholder="Buscar..."></div>
+        <div class="icb" onclick="showToast('📬 614 mensajes pendientes')">✉️<span class="nd"></span></div>
+        <div class="icb" onclick="showToast('✅ Datos actualizados')">⚙️</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="wb">
+          <div class="ua" style="width:50px;height:50px;font-size:18px">QM</div>
+          <div><h2>Bienvenido, Luis Augusto Quiroz Montoya</h2><p>I.E. 0 20147 Eladio Hurtado Vicente · Secundaria · Año escolar 2026</p></div>
+          <div class="wba"><button class="wbo o" onclick="showPanel('reportes')">Ver reportes</button><button class="wbo s" onclick="showPanel('asistencia')">Registrar asistencia</button></div>
+        </div>
+        <div class="sr">
+          <div class="sc"><div class="ci g">👥</div><div class="sv">342</div><div class="sl4">Estudiantes matriculados</div></div>
+          <div class="sc"><div class="ci g">✅</div><div class="sv">94<span style="font-size:16px;color:var(--tm)">%</span></div><div class="sl4">Asistencia hoy</div></div>
+          <div class="sc"><div class="ci a">📬</div><div class="sv">614</div><div class="sl4">Mensajes pendientes</div></div>
+          <div class="sc"><div class="ci b">📋</div><div class="sv">12</div><div class="sl4">Secciones activas</div></div>
+        </div>
+        <div class="g2" style="margin-bottom:16px">
+          <div class="card">
+            <div class="ch"><div><div class="ct">Accesos rápidos</div></div></div>
+            <div class="at">
+              <div class="ati" onclick="showPanel('matricula')"><div class="ti">📝</div><h4>Nueva matrícula</h4><p>Registrar estudiante</p></div>
+              <div class="ati" onclick="showPanel('asistencia')"><div class="ti">📅</div><h4>Asistencia</h4><p>Registro diario</p></div>
+              <div class="ati" onclick="showPanel('calificaciones')"><div class="ti">📊</div><h4>Calificaciones</h4><p>Notas y libretas</p></div>
+              <div class="ati" onclick="showPanel('personal')"><div class="ti">👨‍🏫</div><h4>Personal</h4><p>Docentes y staff</p></div>
+              <div class="ati" onclick="showPanel('reportes')"><div class="ti">📄</div><h4>Reportes</h4><p>Generar informes</p></div>
+              <div class="ati" onclick="showPanel('admin')"><div class="ti">🏫</div><h4>Config. IE</h4><p>Administración</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><div class="ct">Actividad reciente</div></div>
+            <div class="af">
+              <div class="ai"><div class="ad"></div><div><div class="at2">Matrícula registrada — García Torres, Ana L. — 3°A</div><div class="at3">Hace 20 min</div></div></div>
+              <div class="ai"><div class="ad" style="background:var(--amber)"></div><div><div class="at2">Asistencia guardada — 2°B — 28/30 presentes</div><div class="at3">Hace 45 min</div></div></div>
+              <div class="ai"><div class="ad" style="background:var(--blue)"></div><div><div class="at2">Libreta de notas generada — 3°A — 1er Bimestre</div><div class="at3">Hace 1 hora</div></div></div>
+              <div class="ai"><div class="ad"></div><div><div class="at2">Personal registrado — Flores Quispe, Marcos — Matemática</div><div class="at3">Hace 2 horas</div></div></div>
+              <div class="ai"><div class="ad" style="background:var(--red)"></div><div><div class="at2">Alerta deserción detectada — Vargas Castro, C. — 4°A</div><div class="at3">Ayer 16:30</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMINISTRACIÓN IE -->
+      <div class="panel" id="panel-admin">
+        <div class="shead"><div><h2>Administración IE</h2><p>Gestión institucional y configuración</p></div></div>
+        <div class="sp">
+          <button class="spi active" onclick="setSubpill(this,'adm-info')">Información institucional</button>
+          <button class="spi" onclick="setSubpill(this,'adm-config')">Configuración año escolar</button>
+          <button class="spi" onclick="setSubpill(this,'adm-talleres')">Talleres</button>
+          <button class="spi" onclick="setSubpill(this,'adm-seguridad')">Seguridad</button>
+          <button class="spi" onclick="setSubpill(this,'adm-mensajes')">Envío de mensajes</button>
+        </div>
+        <div id="adm-info">
+          <div class="card">
+            <div class="ch"><div><div class="ct">Datos de la institución educativa</div><div class="cs">Información registrada en MINEDU</div></div><button class="btn bg2 bsm" onclick="showToast('✅ Datos guardados')">Guardar cambios</button></div>
+            <div class="fg">
+              <div class="fm"><label>Código modular</label><input value="0857433" readonly></div>
+              <div class="fm"><label>DRE</label><input value="1502 – DRE Lima Provincias" readonly></div>
+              <div class="fm ffu"><label>Nombre de la institución <span class="rs">*</span></label><input value="I.E. 0 20147 ELADIO HURTADO VICENTE"></div>
+              <div class="fm"><label>UGEL <span class="rs">*</span></label><input value="150201 – UGEL 08 Cañete"></div>
+              <div class="fm"><label>Nivel educativo</label><select><option selected>Secundaria</option><option>Primaria</option><option>Inicial</option></select></div>
+              <div class="fm"><label>Gestión</label><select><option selected>Pública – Sector Educación</option></select></div>
+              <div class="fm"><label>Dirección <span class="rs">*</span></label><input value="Av. Bolognesi 234, Cañete"></div>
+              <div class="fm"><label>Teléfono</label><input value="01-2842100"></div>
+              <div class="fm ffu"><label>Correo institucional</label><input type="email" value="ie20147@ugel08.gob.pe"></div>
+            </div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:8px">
+              <button class="btn bg2" onclick="showToast('✅ Datos guardados correctamente')">Guardar cambios</button>
+              <button class="btn bo">Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <div id="adm-config" style="display:none">
+          <div class="card">
+            <div class="ch"><div><div class="ct">Configuración del año escolar 2026</div></div><button class="btn bg2 bsm" onclick="showToast('✅ Configuración guardada')">Guardar</button></div>
+            <div class="fg">
+              <div class="fm"><label>Año escolar</label><input value="2026" readonly></div>
+              <div class="fm"><label>Estado</label><select><option>Activo</option><option>Cerrado</option></select></div>
+              <div class="fm"><label>Inicio del año escolar</label><input type="date" value="2026-03-09"></div>
+              <div class="fm"><label>Fin del año escolar</label><input type="date" value="2026-12-18"></div>
+              <div class="fm"><label>Período de evaluación</label><select><option selected>Bimestral</option><option>Trimestral</option></select></div>
+              <div class="fm"><label>Escala de calificación</label><select><option selected>AD / A / B / C</option><option>0-20</option></select></div>
+            </div>
+            <div style="margin-top:20px">
+              <div class="divlbl">Fechas especiales</div>
+              <table class="dt">
+                <thead><tr><th>Descripción</th><th>Fecha inicio</th><th>Fecha fin</th><th>Tipo</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>Vacaciones de medio año</td><td>15/07/2026</td><td>01/08/2026</td><td><span class="badge ba">Vacaciones</span></td><td><button class="btn bo bsm">Editar</button></td></tr>
+                  <tr><td>Día del maestro</td><td>06/07/2026</td><td>06/07/2026</td><td><span class="badge bb">Feriado</span></td><td><button class="btn bo bsm">Editar</button></td></tr>
+                  <tr><td>Fiestas Patrias</td><td>28/07/2026</td><td>29/07/2026</td><td><span class="badge bb">Feriado</span></td><td><button class="btn bo bsm">Editar</button></td></tr>
+                </tbody>
+              </table>
+              <button class="btn bo bsm" style="margin-top:12px" onclick="showToast('➕ Agregar fecha especial')">+ Agregar fecha especial</button>
+            </div>
+          </div>
+        </div>
+        <div id="adm-talleres" style="display:none">
+          <div class="card">
+            <div class="ch"><div class="ct">Gestión de talleres</div><button class="btn bg2 bsm" onclick="showToast('➕ Nuevo taller')">+ Nuevo taller</button></div>
+            <table class="dt">
+              <thead><tr><th>Taller</th><th>Responsable</th><th>Horario</th><th>Participantes</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Taller de Computación</td><td>Quispe, M.</td><td>Lun–Mié 15:00–16:00</td><td>24</td><td><span class="badge bg">Activo</span></td></tr>
+                <tr><td>Taller de Música</td><td>Ramos, J.</td><td>Mar–Jue 14:00–15:30</td><td>18</td><td><span class="badge bg">Activo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="adm-seguridad" style="display:none">
+          <div class="card">
+            <div class="ch"><div class="ct">Seguridad y accesos</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:var(--rmd)"><div><div style="font-size:14px;font-weight:500">Cambiar contraseña del administrador</div><div style="font-size:12px;color:var(--tm)">Última actualización: hace 45 días</div></div><button class="btn bo bsm" onclick="showToast('🔑 Cambio de contraseña')">Cambiar</button></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:var(--rmd)"><div><div style="font-size:14px;font-weight:500">Gestión de usuarios</div><div style="font-size:12px;color:var(--tm)">3 usuarios activos</div></div><button class="btn bo bsm">Gestionar</button></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:var(--rmd)"><div><div style="font-size:14px;font-weight:500">Registro de auditoría</div><div style="font-size:12px;color:var(--tm)">Historial de acciones</div></div><button class="btn bo bsm" onclick="showToast('📋 Cargando registro...')">Ver registro</button></div>
+            </div>
+          </div>
+        </div>
+        <div id="adm-mensajes" style="display:none">
+          <div class="card">
+            <div class="ch"><div class="ct">Envío de mensajes masivos</div></div>
+            <div class="fg">
+              <div class="fm"><label>Destinatarios</label><select><option>Todos los apoderados</option><option>Apoderados de 3°A</option><option>Docentes</option></select></div>
+              <div class="fm"><label>Asunto</label><input placeholder="Asunto del mensaje"></div>
+              <div class="fm ffu"><label>Mensaje</label><textarea style="min-height:120px" placeholder="Escribe el mensaje aquí..."></textarea></div>
+            </div>
+            <button class="btn bg2" style="margin-top:12px" onclick="showToast('✅ Mensaje enviado a los destinatarios')">Enviar mensaje</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAL (nuevo módulo) -->
+      <div class="panel" id="panel-personal">
+        <div class="shead"><div><h2>Personal</h2><p>Gestión de docentes y personal administrativo</p></div><button class="btn bg2" onclick="showPanel('personal-nuevo')">+ Registrar personal</button></div>
+        <div class="tr2">
+          <button class="tb active" onclick="setTab(this,'per-lista')">Lista de personal</button>
+          <button class="tb" onclick="setTab(this,'per-asignacion')">Asignación de áreas</button>
+          <button class="tb" onclick="setTab(this,'per-horarios')">Horarios por sección</button>
+          <button class="tb" onclick="setTab(this,'per-nuevo')">Registrar personal</button>
+          <button class="tb" onclick="setTab(this,'per-reportes')">Reportes</button>
+        </div>
+
+        <div id="per-lista" class="tp2 active">
+          <div class="sfr">
+            <div class="sb"><span>🔍</span><input placeholder="Buscar por nombres, apellidos o DNI..."></div>
+            <select class="fsel"><option>Todos los cargos</option><option>Docente</option><option>Auxiliar</option><option>Administrativo</option></select>
+            <select class="fsel"><option>Todas las áreas</option><option>Matemática</option><option>Comunicación</option><option>Ciencias</option></select>
+          </div>
+          <div class="card" style="padding:0">
+            <table class="dt">
+              <thead><tr><th>Nombre completo</th><th>DNI</th><th>Cargo</th><th>Área / Curso</th><th>Grados asignados</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody>
+                <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav" style="background:#e6f1fb;color:#185fa5">MQ</div><div><div style="font-weight:500">Quispe Flores, María E.</div><div style="font-size:11px;color:var(--tm)">Cód. P-0021</div></div></div></td><td>45123456</td><td>Docente</td><td>Matemática</td><td>1°A, 2°A, 3°B</td><td><span class="badge bg">Activo</span></td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm" onclick="showToast('✏️ Editar personal')">Editar</button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav">CV</div><div><div style="font-weight:500">Vargas Mendoza, Carlos A.</div><div style="font-size:11px;color:var(--tm)">Cód. P-0022</div></div></div></td><td>41234567</td><td>Docente</td><td>Comunicación</td><td>1°B, 2°B, 4°A</td><td><span class="badge bg">Activo</span></td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm">Editar</button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav" style="background:#fef3cd;color:#7a4e00">RT</div><div><div style="font-weight:500">Torres Huanca, Rosa L.</div><div style="font-size:11px;color:var(--tm)">Cód. P-0023</div></div></div></td><td>43987654</td><td>Auxiliar</td><td>—</td><td>—</td><td><span class="badge ba">Licencia</span></td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm">Editar</button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav" style="background:#fceaea;color:#a32d2d">JR</div><div><div style="font-weight:500">Ramos Espinoza, Jorge M.</div><div style="font-size:11px;color:var(--tm)">Cód. P-0024</div></div></div></td><td>44567890</td><td>Docente</td><td>Historia</td><td>3°A, 4°B, 5°A</td><td><span class="badge bg">Activo</span></td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm">Editar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="per-asignacion" class="tp2">
+          <div class="g2" style="margin-bottom:16px">
+            <div class="card">
+              <div class="ch"><div class="ct">Asignar docente a área y sección</div></div>
+              <div class="fg">
+                <div class="fm ffu"><label>Docente <span class="rs">*</span></label><select><option>Quispe Flores, María E. — Matemática</option><option>Vargas Mendoza, Carlos A. — Comunicación</option></select></div>
+                <div class="fm"><label>Área curricular <span class="rs">*</span></label><select><option>Matemática</option><option>Comunicación</option><option>Historia</option><option>Ciencias</option><option>Arte</option></select></div>
+                <div class="fm"><label>Grado y sección <span class="rs">*</span></label><select><option>1° A</option><option>1° B</option><option>2° A</option><option>3° A</option><option>5° B</option></select></div>
+                <div class="fm"><label>Horas semanales</label><input type="number" value="4" min="1" max="10"></div>
+              </div>
+              <button class="btn bg2" style="margin-top:14px" onclick="showToast('✅ Asignación registrada correctamente')">Guardar asignación</button>
+            </div>
+            <div class="card">
+              <div class="ch"><div class="ct">Asignaciones actuales</div></div>
+              <table class="dt" style="font-size:12.5px">
+                <thead><tr><th>Docente</th><th>Área</th><th>Sección</th><th>Hrs.</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>Quispe F., M.</td><td>Matemática</td><td>1°A</td><td>4</td><td><button class="btn bd bsm">Quitar</button></td></tr>
+                  <tr><td>Quispe F., M.</td><td>Matemática</td><td>2°A</td><td>4</td><td><button class="btn bd bsm">Quitar</button></td></tr>
+                  <tr><td>Vargas M., C.</td><td>Comunicación</td><td>1°B</td><td>5</td><td><button class="btn bd bsm">Quitar</button></td></tr>
+                  <tr><td>Ramos E., J.</td><td>Historia</td><td>3°A</td><td>3</td><td><button class="btn bd bsm">Quitar</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="per-horarios" class="tp2">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:18px">
+            <div class="fm" style="flex-direction:row;align-items:center;gap:10px"><label>Grado</label><select style="width:auto"><option>3° Secundaria</option><option>1° Secundaria</option></select></div>
+            <div class="fm" style="flex-direction:row;align-items:center;gap:10px"><label>Sección</label><select style="width:auto"><option>A</option><option>B</option><option>C</option></select></div>
+            <button class="btn bg2 bsm" onclick="showToast('🔄 Cargando horario...')">Ver horario</button>
+            <button class="btn bo bsm" onclick="showToast('📥 Exportando horario PDF...')">Exportar PDF</button>
+          </div>
+          <div class="card">
+            <div class="ch"><div class="ct">Horario semanal — 3° A · Secundaria</div><div class="cs">Año escolar 2026</div></div>
+            <div class="hor-grid">
+              <div class="hor-cell hor-header">Hora</div>
+              <div class="hor-cell hor-header">Lunes</div>
+              <div class="hor-cell hor-header">Martes</div>
+              <div class="hor-cell hor-header">Miércoles</div>
+              <div class="hor-cell hor-header">Jueves</div>
+              <div class="hor-cell hor-header">Viernes</div>
+              <div class="hor-cell hor-time">7:45–8:30</div>
+              <div class="hor-cell hor-subject">Matemática<br><span style="font-size:10px;color:var(--tm)">Quispe F.</span></div>
+              <div class="hor-cell hor-subject">Comunicación<br><span style="font-size:10px;color:var(--tm)">Vargas M.</span></div>
+              <div class="hor-cell hor-subject">Historia<br><span style="font-size:10px;color:var(--tm)">Ramos E.</span></div>
+              <div class="hor-cell hor-subject">Matemática<br><span style="font-size:10px;color:var(--tm)">Quispe F.</span></div>
+              <div class="hor-cell hor-subject">Ciencias<br><span style="font-size:10px;color:var(--tm)">López G.</span></div>
+              <div class="hor-cell hor-time">8:30–9:15</div>
+              <div class="hor-cell hor-subject">Comunicación<br><span style="font-size:10px;color:var(--tm)">Vargas M.</span></div>
+              <div class="hor-cell hor-subject">Matemática<br><span style="font-size:10px;color:var(--tm)">Quispe F.</span></div>
+              <div class="hor-cell hor-subject">Arte<br><span style="font-size:10px;color:var(--tm)">Meza A.</span></div>
+              <div class="hor-cell hor-subject">Comunicación<br><span style="font-size:10px;color:var(--tm)">Vargas M.</span></div>
+              <div class="hor-cell hor-subject">Historia<br><span style="font-size:10px;color:var(--tm)">Ramos E.</span></div>
+              <div class="hor-cell hor-time">9:15–10:00</div>
+              <div class="hor-cell hor-subject">Historia<br><span style="font-size:10px;color:var(--tm)">Ramos E.</span></div>
+              <div class="hor-cell hor-subject">Ciencias<br><span style="font-size:10px;color:var(--tm)">López G.</span></div>
+              <div class="hor-cell hor-subject">Matemática<br><span style="font-size:10px;color:var(--tm)">Quispe F.</span></div>
+              <div class="hor-cell hor-subject">Arte<br><span style="font-size:10px;color:var(--tm)">Meza A.</span></div>
+              <div class="hor-cell hor-subject">Ed. Física<br><span style="font-size:10px;color:var(--tm)">Salas B.</span></div>
+              <div class="hor-cell hor-time" style="color:#c47b00;font-weight:600">10:00–10:20</div>
+              <div class="hor-cell" style="background:#fef3cd;color:#7a4e00;font-size:11px;font-weight:500;grid-column:span 5">RECREO</div>
+              <div class="hor-cell hor-time">10:20–11:05</div>
+              <div class="hor-cell hor-subject">Ed. Física<br><span style="font-size:10px;color:var(--tm)">Salas B.</span></div>
+              <div class="hor-cell hor-subject">Historia<br><span style="font-size:10px;color:var(--tm)">Ramos E.</span></div>
+              <div class="hor-cell hor-subject">Comunicación<br><span style="font-size:10px;color:var(--tm)">Vargas M.</span></div>
+              <div class="hor-cell hor-subject">Ciencias<br><span style="font-size:10px;color:var(--tm)">López G.</span></div>
+              <div class="hor-cell hor-subject">Matemática<br><span style="font-size:10px;color:var(--tm)">Quispe F.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="per-nuevo" class="tp2">
+          <div class="card">
+            <div class="ch"><div><div class="ct">Registrar nuevo personal</div><div class="cs">Busca por DNI para cargar datos automáticamente</div></div></div>
+            <div class="infobox">ℹ️ Ingresa el DNI del personal para cargar automáticamente sus datos desde RENIEC.</div>
+            <div style="display:flex;gap:12px;margin-bottom:20px">
+              <div class="fm" style="flex:1"><label>DNI <span class="rs">*</span></label><input id="per-dni" placeholder="Ingresa el DNI" maxlength="8" oninput="if(this.value.length===8){cargarPersonal()}"></div>
+              <div style="display:flex;align-items:flex-end"><button class="btn bg2" onclick="cargarPersonal()">Buscar en RENIEC</button></div>
+            </div>
+            <div id="per-datos" style="display:none">
+              <div class="divlbl">Datos personales (cargados de RENIEC)</div>
+              <div class="fg">
+                <div class="fm"><label>Apellido paterno</label><input value="Flores Espinoza" readonly></div>
+                <div class="fm"><label>Apellido materno</label><input value="Gutierrez" readonly></div>
+                <div class="fm ffu"><label>Nombres</label><input value="Marcos Alberto" readonly></div>
+                <div class="fm"><label>Fecha de nacimiento</label><input value="15/04/1985" readonly></div>
+                <div class="fm"><label>Sexo</label><input value="Masculino" readonly></div>
+              </div>
+              <div class="divlbl">Datos laborales</div>
+              <div class="fg">
+                <div class="fm"><label>Cargo <span class="rs">*</span></label><select><option>Docente</option><option>Auxiliar</option><option>Administrativo</option><option>Director</option></select></div>
+                <div class="fm"><label>Área curricular</label><select><option>Matemática</option><option>Comunicación</option><option>Historia</option><option>Ciencias</option></select></div>
+                <div class="fm"><label>Tipo de contrato</label><select><option>Nombrado</option><option>Contratado</option></select></div>
+                <div class="fm"><label>Fecha de inicio</label><input type="date" value="2026-03-09"></div>
+                <div class="fm"><label>Correo institucional</label><input type="email" placeholder="correo@ugel.gob.pe"></div>
+                <div class="fm"><label>Teléfono de contacto</label><input placeholder="987654321"></div>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:8px">
+                <button class="btn bg2" onclick="showToast('✅ Personal registrado exitosamente')">Registrar personal</button>
+                <button class="btn bo">Limpiar formulario</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="per-reportes" class="tp2">
+          <div class="card">
+            <div class="ch"><div class="ct">Generar reporte de personal</div></div>
+            <div class="fg">
+              <div class="fm"><label>Tipo de reporte</label><select><option>Lista general de personal</option><option>Personal por área curricular</option><option>Asignación de carga horaria</option><option>Personal en licencia</option></select></div>
+              <div class="fm"><label>Formato de salida</label><select><option>PDF</option><option>Excel (.xlsx)</option></select></div>
+            </div>
+            <button class="btn bg2" style="margin-top:14px" onclick="showToast('📊 Reporte generado')">Generar reporte</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTUDIANTES -->
+      <div class="panel" id="panel-estudiantes">
+        <div class="shead"><div><h2>Estudiantes</h2><p>Expedientes y estado académico</p></div><button class="btn bg2">+ Nuevo estudiante</button></div>
+        <div class="sfr">
+          <div class="sb"><span>🔍</span><input placeholder="Buscar por nombre, DNI o código..."></div>
+          <select class="fsel"><option>Todos los grados</option><option>1°</option><option>2°</option><option>3°</option></select>
+          <select class="fsel"><option>Estado: Todos</option><option>Matriculado</option><option>Traslado</option></select>
+        </div>
+        <div class="card" style="padding:0">
+          <table class="dt">
+            <thead><tr><th>Estudiante</th><th>DNI</th><th>Grado / Sección</th><th>Estado</th><th>Promedio</th><th>Acciones</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav">AG</div><div><div style="font-weight:500">García Torres, Ana Lucía</div><div style="font-size:11px;color:var(--tm)">Cód. 202601042</div></div></div></td><td>77123456</td><td>3° A</td><td><span class="badge bg">Matriculado</span></td><td style="font-weight:600;color:var(--g700)">16.8</td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm">Editar</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav" style="background:#e6f1fb;color:#185fa5">MR</div><div><div style="font-weight:500">Ramos Huanca, Miguel A.</div><div style="font-size:11px;color:var(--tm)">Cód. 202601043</div></div></div></td><td>77234567</td><td>3° A</td><td><span class="badge bg">Matriculado</span></td><td style="font-weight:600;color:var(--g700)">14.2</td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm">Editar</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="sav" style="background:#fceaea;color:#a32d2d">CV</div><div><div style="font-weight:500">Vargas Castro, Carlos D.</div><div style="font-size:11px;color:var(--tm)">Cód. 202601045</div></div></div></td><td>77456789</td><td>1° C</td><td><span class="badge br2">Riesgo</span></td><td style="font-weight:600;color:var(--red)">8.1</td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Ver</button><button class="btn bo bsm">Editar</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MATRÍCULA -->
+      <div class="panel" id="panel-matricula">
+        <div class="shead"><div><h2>Matrícula</h2><p>Registro y gestión de matrículas 2026</p></div></div>
+        <div class="tr2">
+          <button class="tb active" onclick="setTab(this,'mat-nueva')">Nueva matrícula</button>
+          <button class="tb" onclick="setTab(this,'mat-resumen')">Resumen de matrículas</button>
+          <button class="tb" onclick="setTab(this,'mat-nomina')">Nómina</button>
+        </div>
+
+        <div id="mat-nueva" class="tp2 active">
+          <div class="card">
+            <div class="step-row">
+              <div class="step done"><div class="step-circle">✓</div><div class="step-label">Búsqueda DNI</div><div class="step-line"></div></div>
+              <div class="step active"><div class="step-circle">2</div><div class="step-label">Datos personales</div><div class="step-line"></div></div>
+              <div class="step"><div class="step-circle">3</div><div class="step-label">Datos del apoderado</div><div class="step-line"></div></div>
+              <div class="step"><div class="step-circle">4</div><div class="step-label">Grado y sección</div><div class="step-line"></div></div>
+              <div class="step"><div class="step-circle">5</div><div class="step-label">Confirmación</div></div>
+            </div>
+
+            <!-- Paso 1: DNI -->
+            <div class="divlbl" style="margin-top:0">Paso 1 · Búsqueda por DNI</div>
+            <div class="infobox">ℹ️ Ingresa el DNI del estudiante para cargar automáticamente sus datos desde RENIEC.</div>
+            <div style="display:flex;gap:12px;margin-bottom:20px">
+              <div class="fm" style="flex:1"><label>DNI del estudiante <span class="rs">*</span></label><input id="mat-dni" placeholder="Ingresa el DNI (8 dígitos)" maxlength="8" oninput="if(this.value.length===8){cargarEstudiante()}"></div>
+              <div style="display:flex;align-items:flex-end"><button class="btn bg2" onclick="cargarEstudiante()">Consultar RENIEC</button></div>
+            </div>
+
+            <!-- Paso 2: Datos personales (cargados automáticamente) -->
+            <div id="mat-datos" style="display:none">
+              <div class="divlbl">Paso 2 · Datos personales <span style="font-weight:400;font-size:12px;color:var(--tm)">(cargados automáticamente de RENIEC)</span></div>
+              <div class="fg">
+                <div class="fm"><label>Apellido paterno</label><input value="García" readonly></div>
+                <div class="fm"><label>Apellido materno</label><input value="Torres" readonly></div>
+                <div class="fm ffu"><label>Nombres</label><input value="Ana Lucía" readonly></div>
+                <div class="fm"><label>Fecha de nacimiento</label><input value="15/06/2012" readonly></div>
+                <div class="fm"><label>Sexo</label><input value="Femenino" readonly></div>
+                <div class="fm"><label>Lugar de nacimiento</label><input value="Lima" readonly></div>
+              </div>
+
+              <div class="divlbl">Paso 3 · Datos del apoderado y contacto</div>
+              <div class="fg">
+                <div class="fm"><label>Tipo de apoderado <span class="rs">*</span></label><select><option>Madre</option><option>Padre</option><option>Tutor legal</option></select></div>
+                <div class="fm"><label>DNI del apoderado <span class="rs">*</span></label><input placeholder="DNI del apoderado" maxlength="8"></div>
+                <div class="fm ffu"><label>Nombre completo del apoderado <span class="rs">*</span></label><input value="García Rojas, Patricia Isabel"></div>
+                <div class="fm"><label>Teléfono principal <span class="rs">*</span></label><input value="987654321"></div>
+                <div class="fm"><label>Teléfono alternativo</label><input placeholder="Opcional"></div>
+                <div class="fm"><label>Correo electrónico</label><input type="email" value="p.garcia@email.com"></div>
+                <div class="fm ffu"><label>Dirección de domicilio <span class="rs">*</span></label><input value="Jr. Las Flores 234, Cañete"></div>
+              </div>
+
+              <div class="divlbl">Paso 4 · Grado y sección</div>
+              <div class="fg">
+                <div class="fm"><label>Grado a matricular <span class="rs">*</span></label><select><option>1° Secundaria</option><option>2° Secundaria</option><option selected>3° Secundaria</option><option>4° Secundaria</option><option>5° Secundaria</option></select></div>
+                <div class="fm"><label>Sección <span class="rs">*</span></label><select><option selected>A</option><option>B</option><option>C</option></select></div>
+                <div class="fm"><label>Tipo de matrícula</label><select><option selected>Regular</option><option>Traslado de entrada</option><option>Reingreso</option></select></div>
+                <div class="fm"><label>IE de procedencia (si aplica)</label><input placeholder="Nombre de la IE anterior"></div>
+                <div class="fm ffu"><label>Observaciones</label><textarea style="min-height:60px" placeholder="Información adicional relevante..."></textarea></div>
+              </div>
+
+              <div style="margin-top:20px;display:flex;gap:8px">
+                <button class="btn bg2" onclick="showToast('✅ Matrícula registrada exitosamente — García Torres, Ana Lucía — 3°A')">Confirmar matrícula</button>
+                <button class="btn bo">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mat-resumen" class="tp2">
+          <div class="sr">
+            <div class="sc"><div class="ci g">✅</div><div class="sv">342</div><div class="sl4">Matriculados</div></div>
+            <div class="sc"><div class="ci a">⏳</div><div class="sv">14</div><div class="sl4">Pendientes</div></div>
+            <div class="sc"><div class="ci b">🔄</div><div class="sv">7</div><div class="sl4">Traslados</div></div>
+            <div class="sc"><div class="ci r">❌</div><div class="sv">3</div><div class="sl4">Retirados</div></div>
+          </div>
+          <div class="card" style="padding:0">
+            <table class="dt">
+              <thead><tr><th>Grado / Sección</th><th>Matriculados</th><th>Capacidad</th><th>Ocupación</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>1° A</td><td>32</td><td>35</td><td><div class="pb" style="width:120px"><div class="pf" style="width:91%"></div></div></td><td><span class="badge bg">Abierto</span></td></tr>
+                <tr><td>2° A</td><td>28</td><td>35</td><td><div class="pb" style="width:120px"><div class="pf" style="width:80%"></div></div></td><td><span class="badge bg">Abierto</span></td></tr>
+                <tr><td>3° A</td><td>35</td><td>35</td><td><div class="pb" style="width:120px"><div class="pf" style="width:100%"></div></div></td><td><span class="badge br2">Completo</span></td></tr>
+                <tr><td>4° B</td><td>30</td><td>35</td><td><div class="pb" style="width:120px"><div class="pf" style="width:86%"></div></div></td><td><span class="badge bg">Abierto</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mat-nomina" class="tp2">
+          <div class="card" style="margin-bottom:16px">
+            <div class="ch"><div><div class="ct">Generar nómina de matrícula</div><div class="cs">Genera el documento oficial de nómina por sección</div></div></div>
+            <div class="fg">
+              <div class="fm"><label>Grado <span class="rs">*</span></label><select><option>1° Secundaria</option><option>2° Secundaria</option><option selected>3° Secundaria</option></select></div>
+              <div class="fm"><label>Sección <span class="rs">*</span></label><select><option selected>A</option><option>B</option><option>C</option></select></div>
+              <div class="fm"><label>Formato</label><select><option selected>PDF oficial MINEDU</option><option>Excel</option></select></div>
+              <div class="fm"><label>Responsable de la matrícula <span class="rs">*</span></label><input value="Quiroz Montoya, Luis Augusto"></div>
+              <div class="fm"><label>R.D. Institucional <span class="rs">*</span></label><input placeholder="Ej: R.D. N° 023-2026-IE"></div>
+              <div class="fm"><label>Fecha de aprobación <span class="rs">*</span></label><input type="date" value="2026-03-15"></div>
+            </div>
+            <button class="btn bg2" style="margin-top:14px" onclick="showToast('📄 Nómina de 3°A generada exitosamente')">Generar nómina</button>
+          </div>
+          <div class="card" style="padding:0">
+            <div class="ch" style="padding:16px 20px 0"><div class="ct">Nóminas generadas</div></div>
+            <table class="dt">
+              <thead><tr><th>Grado / Sección</th><th>Responsable</th><th>R.D. Institucional</th><th>Fecha aprobación</th><th>Formato</th><th>Acción</th></tr></thead>
+              <tbody>
+                <tr><td>3° A — Secundaria</td><td>Quiroz Montoya, L.A.</td><td>R.D. N° 023-2026-IE</td><td>15/03/2026</td><td><span class="badge br2">PDF</span></td><td><button class="btn bo bsm" onclick="showToast('📥 Descargando nómina...')">Descargar</button></td></tr>
+                <tr><td>2° B — Secundaria</td><td>Quiroz Montoya, L.A.</td><td>R.D. N° 022-2026-IE</td><td>14/03/2026</td><td><span class="badge br2">PDF</span></td><td><button class="btn bo bsm" onclick="showToast('📥 Descargando nómina...')">Descargar</button></td></tr>
+                <tr><td>1° A — Secundaria</td><td>Quiroz Montoya, L.A.</td><td>R.D. N° 018-2026-IE</td><td>10/03/2026</td><td><span class="badge bg">Excel</span></td><td><button class="btn bo bsm" onclick="showToast('📥 Descargando nómina...')">Descargar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASISTENCIA -->
+      <div class="panel" id="panel-asistencia">
+        <div class="shead"><div><h2>Asistencia</h2><p>Registro y seguimiento</p></div></div>
+        <div class="tr2">
+          <button class="tb active" onclick="setTab(this,'att-daily')">Asistencia diaria</button>
+          <button class="tb" onclick="setTab(this,'att-hist')">Historial / Calendario</button>
+        </div>
+        <div id="att-daily" class="tp2 active">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:18px">
+            <div class="fm" style="flex-direction:row;align-items:center;gap:10px"><label>Fecha</label><input type="date" value="2026-05-13" style="width:auto"></div>
+            <div class="fm" style="flex-direction:row;align-items:center;gap:10px"><label>Grado</label><select style="width:auto"><option>3° Secundaria</option></select></div>
+            <div class="fm" style="flex-direction:row;align-items:center;gap:10px"><label>Sección</label><select style="width:auto"><option>A</option></select></div>
+            <div style="margin-left:auto;display:flex;gap:8px"><span class="badge bg">✅ 28 presentes</span><span class="badge ba">⏰ 1 tardanza</span><span class="badge br2">❌ 1 falta</span></div>
+          </div>
+          <div class="card" style="padding:16px 20px">
+            <div class="ar" style="padding:8px 0;border-bottom:1px solid var(--border)">
+              <span style="font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:0.5px">Estudiante</span>
+              <span style="font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:0.5px">Estado</span>
+              <span style="font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:0.5px">Obs.</span>
+            </div>
+            <div class="ar"><div class="si"><div class="sav">AG</div><div><div class="snm">García Torres, Ana L.</div><div class="scd">Cód. 202601042</div></div></div><div class="ao"><button class="ab present">Presente</button><button class="ab" onclick="setAtt(this,'absent')">Falta</button><button class="ab" onclick="setAtt(this,'late')">Tardanza</button></div><input placeholder="—" style="width:120px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none"></div>
+            <div class="ar"><div class="si"><div class="sav" style="background:#e6f1fb;color:#185fa5">MR</div><div><div class="snm">Ramos Huanca, Miguel A.</div><div class="scd">Cód. 202601043</div></div></div><div class="ao"><button class="ab present">Presente</button><button class="ab" onclick="setAtt(this,'absent')">Falta</button><button class="ab" onclick="setAtt(this,'late')">Tardanza</button></div><input placeholder="—" style="width:120px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none"></div>
+            <div class="ar"><div class="si"><div class="sav" style="background:#fceaea;color:#a32d2d">CV</div><div><div class="snm">Vargas Castro, Carlos D.</div><div class="scd">Cód. 202601045</div></div></div><div class="ao"><button class="ab" onclick="setAtt(this,'present')">Presente</button><button class="ab absent">Falta</button><button class="ab" onclick="setAtt(this,'late')">Tardanza</button></div><input value="Sin justificación" style="width:120px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none"></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button class="btn bg2" onclick="showToast('✅ Asistencia guardada correctamente')">Guardar asistencia</button>
+            <button class="btn bo">Marcar todos presentes</button>
+          </div>
+        </div>
+        <div id="att-hist" class="tp2">
+          <div class="g2">
+            <div class="card">
+              <div class="ch"><div class="ct">Mayo 2026</div></div>
+              <div class="cg">
+                <div class="ch2">L</div><div class="ch2">M</div><div class="ch2">M</div><div class="ch2">J</div><div class="ch2">V</div><div class="ch2">S</div><div class="ch2">D</div>
+                <div class="cd empty"></div><div class="cd empty"></div><div class="cd empty"></div><div class="cd empty"></div><div class="cd has-att off">1</div><div class="cd off">2</div><div class="cd off">3</div>
+                <div class="cd has-att">4</div><div class="cd has-att">5</div><div class="cd has-att">6</div><div class="cd has-att">7</div><div class="cd has-att">8</div><div class="cd off">9</div><div class="cd off">10</div>
+                <div class="cd has-att">11</div><div class="cd has-att">12</div><div class="cd today">13</div><div class="cd">14</div><div class="cd">15</div><div class="cd off">16</div><div class="cd off">17</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><div class="ct">Resumen — 3°A</div></div>
+              <table class="dt" style="font-size:12.5px">
+                <thead><tr><th>Estudiante</th><th>Asistencias</th><th>Faltas</th><th>%</th></tr></thead>
+                <tbody>
+                  <tr><td>García Torres, A.</td><td>9</td><td>0</td><td style="color:var(--g700);font-weight:600">100%</td></tr>
+                  <tr><td>Ramos Huanca, M.</td><td>8</td><td>1</td><td style="color:var(--g700);font-weight:600">89%</td></tr>
+                  <tr><td>Vargas Castro, C.</td><td>5</td><td>4</td><td style="color:var(--red);font-weight:600">55%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALIFICACIONES (reemplaza Evaluación) -->
+      <div class="panel" id="panel-calificaciones">
+        <div class="shead"><div><h2>Calificaciones</h2><p>Carga de notas, libretas y reportes de evaluación</p></div></div>
+        <div class="tr2">
+          <button class="tb active" onclick="setTab(this,'cal-subir')">Subir calificaciones</button>
+          <button class="tb" onclick="setTab(this,'cal-libretas')">Generar libretas de notas</button>
+          <button class="tb" onclick="setTab(this,'cal-reportes')">Reportes de evaluación</button>
+        </div>
+
+        <!-- SUBIR CALIFICACIONES -->
+        <div id="cal-subir" class="tp2 active">
+          <div class="card">
+            <div class="step-row">
+              <div class="step active"><div class="step-circle">1</div><div class="step-label">Seleccionar sección y descargar plantilla</div><div class="step-line"></div></div>
+              <div class="step"><div class="step-circle">2</div><div class="step-label">Completar y subir Excel</div></div>
+            </div>
+
+            <div class="divlbl" style="margin-top:0">Paso 1 · Selecciona el grado y sección, luego descarga la plantilla Excel</div>
+            <div class="fg" style="margin-bottom:20px">
+              <div class="fm"><label>Grado <span class="rs">*</span></label><select><option>1° Secundaria</option><option>2° Secundaria</option><option selected>3° Secundaria</option><option>4° Secundaria</option></select></div>
+              <div class="fm"><label>Sección <span class="rs">*</span></label><select><option selected>A</option><option>B</option><option>C</option></select></div>
+              <div class="fm"><label>Área curricular <span class="rs">*</span></label><select><option>Matemática</option><option selected>Comunicación</option><option>Historia</option><option>Ciencias</option></select></div>
+              <div class="fm"><label>Período <span class="rs">*</span></label><select><option selected>1er Bimestre</option><option>2do Bimestre</option><option>3er Bimestre</option><option>4to Bimestre</option></select></div>
+            </div>
+            <button class="btn bg2" onclick="showToast('📥 Descargando plantilla: Calificaciones_3A_Com_B1.xlsx')">⬇ Descargar plantilla Excel</button>
+
+            <div style="margin-top:28px">
+              <div class="divlbl">Paso 2 · Sube el Excel con las calificaciones completadas</div>
+              <div class="infobox">ℹ️ Completa la plantilla descargada sin modificar la estructura. Solo edita las columnas de calificación. Guarda el archivo y súbelo aquí.</div>
+              <div class="uz" onclick="showToast('📁 Selecciona el archivo Excel de calificaciones')">
+                <div class="ui">📊</div>
+                <h4>Arrastra el Excel aquí o haz clic para seleccionar</h4>
+                <p>Solo archivos .xlsx descargados desde SIAGIE · Máx. 5 MB</p>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:8px">
+                <button class="btn bg2" onclick="showToast('✅ Calificaciones de 3°A Comunicación 1er Bimestre cargadas exitosamente')">Procesar y guardar calificaciones</button>
+                <button class="btn bo">Cancelar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="ch"><div class="ct">Historial de cargas recientes</div></div>
+            <table class="dt" style="font-size:12.5px">
+              <thead><tr><th>Área</th><th>Grado/Secc.</th><th>Período</th><th>Cargado por</th><th>Fecha</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Matemática</td><td>3° A</td><td>1er Bimestre</td><td>Quispe Flores, M.</td><td>08/05/2026</td><td><span class="badge bg">Procesado</span></td></tr>
+                <tr><td>Historia</td><td>2° B</td><td>1er Bimestre</td><td>Ramos Espinoza, J.</td><td>06/05/2026</td><td><span class="badge bg">Procesado</span></td></tr>
+                <tr><td>Ciencias</td><td>1° A</td><td>1er Bimestre</td><td>López Guerrero, K.</td><td>05/05/2026</td><td><span class="badge ba">Revisión</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LIBRETAS DE NOTAS -->
+        <div id="cal-libretas" class="tp2">
+          <div class="card" style="margin-bottom:16px">
+            <div class="ch"><div><div class="ct">Generar libretas de notas (actas de evaluación)</div></div></div>
+            <div class="fg">
+              <div class="fm"><label>Diseño curricular <span class="rs">*</span></label><select><option selected>Currículo Nacional EBR</option><option>Currículo Regional</option></select></div>
+              <div class="fm"><label>Período <span class="rs">*</span></label><select><option selected>1er Bimestre</option><option>2do Bimestre</option><option>3er Bimestre</option><option>4to Bimestre</option><option>Anual (consolidado)</option></select></div>
+              <div class="fm"><label>Grado <span class="rs">*</span></label><select><option>1° Secundaria</option><option>2° Secundaria</option><option selected>3° Secundaria</option><option>4° Secundaria</option><option>5° Secundaria</option><option>— Todos los grados —</option></select></div>
+              <div class="fm"><label>Sección <span class="rs">*</span></label><select><option selected>A</option><option>B</option><option>C</option><option>— Todas —</option></select></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px;align-items:center">
+              <button class="btn bg2" onclick="genLibreta()">Generar informe</button>
+              <span style="font-size:12px;color:var(--tm)">Se generará un PDF individual por cada estudiante</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0">
+            <div class="ch" style="padding:16px 20px 0"><div class="ct">Actas generadas</div><div style="margin-left:auto"><button class="btn bo bsm" onclick="showToast('📥 Descargando todas las libretas en ZIP...')">Descargar todas (ZIP)</button></div></div>
+            <table class="dt" id="libretas-tabla">
+              <thead><tr><th>Grado/Secc.</th><th>Período</th><th>Formato</th><th>Generado</th><th>Acción</th></tr></thead>
+              <tbody id="libretas-body">
+                <tr><td>3° A</td><td>1er Bimestre</td><td>Libreta EBR Bimestral</td><td>10/05/2026</td><td><button class="btn bo bsm" onclick="showToast('📥 Descargando libreta...')">Descargar PDF</button></td></tr>
+                <tr><td>3° B</td><td>1er Bimestre</td><td>Libreta EBR Bimestral</td><td>10/05/2026</td><td><button class="btn bo bsm" onclick="showToast('📥 Descargando libreta...')">Descargar PDF</button></td></tr>
+                <tr><td>3° C</td><td>1er Bimestre</td><td>Libreta EBR Bimestral</td><td>10/05/2026</td><td><button class="btn bo bsm" onclick="showToast('📥 Descargando libreta...')">Descargar PDF</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REPORTES EVALUACIÓN -->
+        <div id="cal-reportes" class="tp2">
+          <div class="card" style="margin-bottom:16px">
+            <div class="ch"><div class="ct">Generar reportes de evaluación</div></div>
+            <div class="fg">
+              <div class="fm"><label>Tipo de reporte</label><select><option>Orden de mérito por sección</option><option>Notas por área curricular</option><option>Estadísticas de rendimiento</option><option>Estudiantes en riesgo de desaprobar</option><option>Acta consolidada de evaluación</option></select></div>
+              <div class="fm"><label>Período</label><select><option selected>1er Bimestre</option><option>2do Bimestre</option><option>Anual</option></select></div>
+              <div class="fm"><label>Grado y sección</label><select><option>Todos</option><option selected>3° A</option><option>3° B</option></select></div>
+              <div class="fm"><label>Formato</label><select><option>PDF</option><option>Excel</option></select></div>
+            </div>
+            <button class="btn bg2" style="margin-top:14px" onclick="showToast('📊 Orden de mérito generado para 3°A — 1er Bimestre')">Generar reporte</button>
+          </div>
+          <div class="card" style="padding:0">
+            <div class="ch" style="padding:16px 20px 0"><div class="ct">Orden de mérito — 3°A · 1er Bimestre</div></div>
+            <table class="dt">
+              <thead><tr><th>#</th><th>Estudiante</th><th>Promedio</th><th>Logro</th></tr></thead>
+              <tbody>
+                <tr><td style="font-weight:700;color:var(--g700)">1°</td><td>Torres Mendoza, Paola E.</td><td style="font-weight:600;color:var(--g700)">19.5</td><td><span class="badge bg">Logro destacado</span></td></tr>
+                <tr><td style="font-weight:700;color:var(--g700)">2°</td><td>García Torres, Ana Lucía</td><td style="font-weight:600;color:var(--g700)">16.8</td><td><span class="badge bg">Logro destacado</span></td></tr>
+                <tr><td style="font-weight:700">3°</td><td>Ramos Huanca, Miguel A.</td><td style="font-weight:600">14.2</td><td><span class="badge bg">Logro esperado</span></td></tr>
+                <tr><td style="font-weight:700;color:var(--red)">4°</td><td>Vargas Castro, Carlos D.</td><td style="font-weight:600;color:var(--red)">7.5</td><td><span class="badge br2">En inicio</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATERIALES -->
+      <div class="panel" id="panel-materiales">
+        <div class="shead"><div><h2>Materiales educativos</h2></div></div>
+        <div class="tr2"><button class="tb active" onclick="setTab(this,'mat-s')">Subir materiales</button><button class="tb" onclick="setTab(this,'mat-d')">Distribución</button></div>
+        <div id="mat-s" class="tp2 active">
+          <div class="uz" onclick="showToast('📁 Selecciona archivos')"><div class="ui">📤</div><h4>Arrastra y suelta archivos aquí</h4><p>PDF, Word, Excel, imágenes — Máx. 10 MB por archivo</p></div>
+          <div class="card" style="margin-top:16px;padding:0">
+            <table class="dt"><thead><tr><th>Archivo</th><th>Área</th><th>Grado</th><th>Tamaño</th><th>Fecha</th><th>Acciones</th></tr></thead>
+            <tbody><tr><td>📄 Guía Matemática U1.pdf</td><td>Matemática</td><td>3° A</td><td>2.4 MB</td><td>10/05/2026</td><td style="display:flex;gap:6px;padding:8px 14px"><button class="btn bo bsm">Descargar</button><button class="btn bd bsm">Eliminar</button></td></tr></tbody></table>
+          </div>
+        </div>
+        <div id="mat-d" class="tp2">
+          <div class="card">
+            <div class="fg"><div class="fm"><label>Material</label><select><option>Guía Matemática U1.pdf</option></select></div><div class="fm"><label>Destinatario</label><select><option>3° A</option></select></div><div class="fm ffu"><label>Mensaje</label><textarea placeholder="Instrucciones adicionales..."></textarea></div></div>
+            <button class="btn bg2" style="margin-top:12px" onclick="showToast('✅ Material distribuido')">Enviar material</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICADO -->
+      <div class="panel" id="panel-certificado">
+        <div class="shead"><div><h2>Mi Certificado</h2></div></div>
+        <div class="g2">
+          <div class="cc"><div class="cb"></div><div style="padding:24px;text-align:center"><div style="width:56px;height:56px;background:var(--g100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--g700);margin:0 auto 16px;border:3px solid var(--g200)">🏅</div><div style="font-size:11px;color:var(--tm);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Certificado de</div><div style="font-size:17px;font-weight:600;color:var(--tp)">Director de Institución Educativa</div><div style="font-size:13px;color:var(--ts);margin-top:4px">Quiroz Montoya, Luis Augusto</div><button class="btn bg2" style="width:100%;margin-top:20px" onclick="showToast('📥 Descargando certificado PDF...')">Descargar PDF</button></div></div>
+          <div class="card"><div class="ch"><div class="ct">Solicitar nuevo certificado</div></div><div class="fg"><div class="fm"><label>Tipo</label><select><option>Certificado de cargo</option><option>Constancia de trabajo</option></select></div><div class="fm"><label>Año</label><select><option>2026</option><option>2025</option></select></div><div class="fm ffu"><label>Motivo</label><textarea placeholder="Motivo de la solicitud..."></textarea></div></div><button class="btn bg2" style="margin-top:12px" onclick="showToast('📋 Solicitud enviada. Disponible en 24h.')">Solicitar</button></div>
+        </div>
+      </div>
+
+      <!-- REPORTES -->
+      <div class="panel" id="panel-reportes">
+        <div class="shead"><div><h2>Reportes</h2></div></div>
+        <div class="card">
+          <div class="ch"><div class="ct">Generar reporte</div></div>
+          <div class="fg">
+            <div class="fm"><label>Tipo de reporte</label><select><option>Asistencia mensual</option><option>Notas por período</option><option>Matrícula y secciones</option><option>Estadísticas generales</option></select></div>
+            <div class="fm"><label>Grado y sección</label><select><option>Todos</option><option>3° A</option></select></div>
+            <div class="fm"><label>Fecha inicio</label><input type="date" value="2026-05-01"></div>
+            <div class="fm"><label>Fecha fin</label><input type="date" value="2026-05-31"></div>
+            <div class="fm"><label>Formato</label><select><option>PDF</option><option>Excel</option></select></div>
+          </div>
+          <button class="btn bg2" style="margin-top:14px" onclick="showToast('📊 Reporte generado')">Generar reporte</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const ptitles={dashboard:['Inicio','Panel de control · 2026'],admin:['Administración IE','SIAGIE · Gestión institucional'],personal:['Personal','SIAGIE · Gestión de personal docente'],estudiantes:['Estudiantes','SIAGIE · Expedientes académicos'],matricula:['Matrícula','SIAGIE · Registro de matrículas 2026'],asistencia:['Asistencia','SIAGIE · Control de asistencia'],calificaciones:['Calificaciones','SIAGIE · Notas y libretas de evaluación'],materiales:['Materiales educativos','SIAGIE · Recursos didácticos'],certificado:['Mi Certificado','SIAGIE · Certificados académicos'],reportes:['Reportes','SIAGIE · Generación de informes']};
+
+function goApp(){document.getElementById('sl').classList.remove('active');document.getElementById('screen-app').classList.add('active')}
+function goLanding(){document.getElementById('screen-app').classList.remove('active');document.getElementById('sl').classList.add('active')}
+
+function showPanel(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  const p=document.getElementById('panel-'+name);if(p)p.classList.add('active');
+  document.querySelectorAll('.ni').forEach(i=>{if(i.getAttribute('onclick')&&i.getAttribute('onclick').includes("'"+name+"'"))i.classList.add('active')});
+  if(ptitles[name]){document.getElementById('page-title').textContent=ptitles[name][0];document.getElementById('page-path').textContent=ptitles[name][1]}
+}
+
+function setSubpill(btn,tid){
+  btn.parentElement.querySelectorAll('.spi').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  ['adm-info','adm-config','adm-talleres','adm-seguridad','adm-mensajes'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=(id===tid)?'block':'none'});
+}
+
+function setTab(btn,tid){
+  btn.parentElement.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const parent=btn.parentElement.parentElement;
+  parent.querySelectorAll('.tp2').forEach(tp=>tp.classList.remove('active'));
+  const t=document.getElementById(tid);if(t)t.classList.add('active');
+}
+
+function setAtt(btn,type){
+  const row=btn.closest('.ar');
+  row.querySelectorAll('.ab').forEach(b=>b.classList.remove('present','absent','late'));
+  btn.classList.add(type);
+}
+
+function cargarEstudiante(){
+  document.getElementById('mat-datos').style.display='block';
+  showToast('✅ Datos cargados desde RENIEC para DNI 77123456');
+}
+
+function cargarPersonal(){
+  document.getElementById('per-datos').style.display='block';
+  showToast('✅ Datos cargados desde RENIEC');
+}
+
+function genLibreta(){
+  const body=document.getElementById('libretas-body');
+  const row=document.createElement('tr');
+  row.innerHTML='<td>Vargas Castro, Carlos D.</td><td>3° A</td><td>1er Bimestre</td><td>Libreta EBR Bimestral</td><td>'+new Date().toLocaleDateString('es-PE')+'</td><td><button class="btn bo bsm" onclick="showToast(\'📥 Descargando libreta...\')">Descargar PDF</button></td>';
+  body.appendChild(row);
+  showToast('✅ Libreta generada — Vargas Castro, Carlos D. — 3°A');
+}
+
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+</script>
+</body>
+</html>

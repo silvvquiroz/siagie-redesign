@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Administración IE (v2 + insignia)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f2ed;font-family:'Balsamiq Sans',cursive;color:#1a1a1a;padding:32px}
+  
+  .page-title{font-size:13px;color:#666;margin-bottom:8px;letter-spacing:0.5px}
+  h1.wf-title{font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+  .wf-subtitle{font-size:13px;color:#888;margin-bottom:32px}
+  
+  .frame{background:white;border:2.5px solid #1a1a1a;border-radius:4px;position:relative}
+  .frame-label{position:absolute;top:-22px;left:0;font-size:11px;color:#555;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+
+  .browser{border:2.5px solid #1a1a1a;border-radius:6px;overflow:hidden;background:white}
+  .browser-bar{background:#e8e4dc;border-bottom:2px solid #1a1a1a;padding:8px 12px;display:flex;align-items:center;gap:8px}
+  .browser-dots{display:flex;gap:5px}
+  .browser-dot{width:10px;height:10px;border-radius:50%;background:#aaa;border:1.5px solid #888}
+  .browser-url{flex:1;background:white;border:1.5px solid #aaa;border-radius:3px;padding:3px 8px;font-size:11px;color:#666;margin:0 8px}
+  
+  .layout{display:grid;grid-template-columns:190px 1fr;min-height:600px}
+  .sidebar-wf{background:#f0ede6;border-right:2px solid #1a1a1a;padding:0}
+  .sb-logo{padding:14px 12px;border-bottom:2px solid #1a1a1a;display:flex;align-items:center;gap:8px}
+  .sb-logo-box{width:28px;height:28px;border:2px solid #1a1a1a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:white}
+  .sb-logo-txt{font-size:14px;font-weight:700}
+  .sb-school{padding:10px 12px;border-bottom:2px solid #1a1a1a;font-size:10px;color:#555;line-height:1.5}
+  .sb-school strong{color:#1a1a1a;font-size:11px;display:block;margin-bottom:3px}
+  .sb-nav-section{padding:10px 12px 4px;font-size:9px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+  .sb-nav-item{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:12px;color:#333;border-left:3px solid transparent;cursor:default}
+  .sb-nav-item.active{background:rgba(0,0,0,0.08);border-left:3px solid #1a1a1a;font-weight:700;color:#1a1a1a}
+  .sb-nav-icon{width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px}
+  .sb-user{padding:10px 12px;border-top:2px solid #1a1a1a;display:flex;align-items:center;gap:8px;margin-top:auto}
+  .sb-avatar{width:26px;height:26px;border:2px solid #1a1a1a;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+
+  .topbar-wf{background:#faf8f4;border-bottom:2px solid #1a1a1a;padding:10px 20px;display:flex;align-items:center;gap:12px}
+  .page-breadcrumb{flex:1}
+  .page-breadcrumb .pg-title{font-size:15px;font-weight:700}
+  .page-breadcrumb .pg-sub{font-size:10px;color:#888}
+  .tb-search{border:1.5px solid #aaa;border-radius:3px;padding:5px 10px;font-family:inherit;font-size:11px;width:160px;color:#999;background:white}
+  .tb-icon{width:28px;height:28px;border:1.5px solid #aaa;border-radius:3px;background:white;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+  .content-wf{padding:18px 20px;background:white;display:flex;flex-direction:column;gap:16px}
+  
+  .pills{display:flex;gap:6px;flex-wrap:wrap}
+  .pill{padding:5px 14px;border:2px solid #1a1a1a;border-radius:20px;font-size:11px;font-family:inherit;background:white;cursor:default}
+  .pill.active{background:#1a1a1a;color:white}
+
+  .sec-label{font-size:10px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1.5px solid #ddd;padding-bottom:6px;margin-bottom:12px}
+
+  .form-grid-wf{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .form-full-wf{grid-column:1/-1}
+  .field-wf{display:flex;flex-direction:column;gap:4px}
+  .field-label{font-size:10px;color:#555;font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
+  .field-input{border:1.5px solid #aaa;border-radius:3px;padding:7px 10px;font-size:12px;font-family:inherit;color:#333;background:#fafafa}
+  .field-input.ro{background:#f0ede6;color:#888}
+  .field-select{border:1.5px solid #aaa;border-radius:3px;padding:7px 10px;font-size:12px;font-family:inherit;color:#333;background:#fafafa;display:flex;justify-content:space-between;align-items:center}
+
+  /* INSIGNIA FIELD */
+  .insignia-area{display:flex;align-items:flex-start;gap:16px}
+  .insignia-preview{width:80px;height:80px;border:2.5px dashed #aaa;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f4f2ed;flex-shrink:0;text-align:center;padding:6px}
+  .insignia-preview .ins-icon{font-size:22px;color:#bbb;margin-bottom:4px}
+  .insignia-preview .ins-label{font-size:8px;color:#aaa;line-height:1.3}
+  .insignia-controls{display:flex;flex-direction:column;gap:6px;justify-content:center}
+  .insignia-hint{font-size:9px;color:#888;font-style:italic;line-height:1.5}
+
+  .btn-wf{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border:2px solid #1a1a1a;border-radius:3px;font-size:12px;font-family:inherit;font-weight:700;cursor:default;background:white}
+  .btn-primary-wf{background:#1a1a1a;color:white}
+  .btn-sm-wf{padding:5px 10px;font-size:10px}
+  .btn-row{display:flex;gap:8px;padding-top:12px;border-top:1.5px dashed #ccc;margin-top:4px}
+
+  .annotation{display:flex;align-items:flex-start;gap:6px;font-size:10px;color:#e08000;font-style:italic;margin-top:4px}
+  .ann-num{background:#e08000;color:white;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;font-style:normal}
+  .new-badge{display:inline-block;background:#e08000;color:white;font-size:8px;font-weight:700;padding:1px 6px;border-radius:10px;vertical-align:middle;margin-left:6px;font-style:normal}
+
+  .legend{margin-top:32px;border:1.5px dashed #aaa;border-radius:4px;padding:14px 16px;background:#faf8f4}
+  .legend h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#555;margin-bottom:8px}
+  .legend-items{display:flex;flex-direction:column;gap:6px}
+  .legend-item{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#333}
+  .legend-num{background:#e08000;color:white;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:1px}
+</style>
+</head>
+<body>
+
+<div class="page-title">SIAGIE — Rediseño de Plataforma</div>
+<h1 class="wf-title">Administración IE </h1>
+<div class="wf-subtitle">Wireframe · Módulo de información y configuración institucional</div>
+
+<div class="browser">
+  <div class="browser-bar">
+    <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
+    <div class="browser-url">siagie.minedu.gob.pe/administracion-ie</div>
+  </div>
+
+  <div class="topbar-wf">
+    <div class="page-breadcrumb">
+      <div class="pg-title">Administración IE</div>
+      <div class="pg-sub">SIAGIE · Gestión institucional</div>
+    </div>
+    <input class="tb-search" placeholder="x  Buscar..." readonly>
+    <div class="tb-icon">x</div>
+    <div class="tb-icon">x</div>
+  </div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar-wf" style="display:flex;flex-direction:column">
+      <div class="sb-logo"><div class="sb-logo-box">S</div><div><div class="sb-logo-txt">SIAGIE</div><div style="font-size:9px;color:#888">Año escolar 2026</div></div></div>
+      <div class="sb-school"><strong>I.E. 0 20147 Eladio Hurtado Vicente</strong>Secundaria · UGEL 08 Cañete</div>
+      <div class="sb-nav-section">Principal</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Inicio</div>
+      <div class="sb-nav-item active"><div class="sb-nav-icon">x</div>Administración IE</div>
+      <div class="sb-nav-section">Gestión</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Personal</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Estudiantes</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Matrícula</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Calificaciones</div>
+      <div class="sb-nav-section">Recursos</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Materiales</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Mi Certificado</div>
+      <div style="margin-top:auto">
+        <div class="sb-user">
+          <div class="sb-avatar">QM</div>
+          <div style="font-size:10px;line-height:1.4"><strong>Quiroz Montoya</strong><div style="color:#888">Director</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-wf">
+
+      <!-- PILLS -->
+      <div>
+        <div class="pills">
+          <div class="pill active">Información institucional</div>
+          <div class="pill">Configuración año escolar</div>
+          <div class="pill">Talleres</div>
+          <div class="pill">Seguridad</div>
+          <div class="pill">Envío de mensajes</div>
+        </div>
+      </div>
+
+      <!-- INSIGNIA (NUEVO) -->
+      <div>
+        <div class="sec-label">Insignia de la institución educativa </div>
+        <div class="insignia-area">
+          <div class="insignia-preview">
+            <div class="ins-icon">⊞</div>
+            <div class="ins-label">Sin insignia</div>
+          </div>
+          <div class="insignia-controls">
+            <div class="btn-wf btn-sm-wf">Subir imagen</div>
+            <div class="btn-wf btn-sm-wf" style="color:#aaa;border-color:#aaa">Eliminar</div>
+            <div class="insignia-hint">PNG o JPG · Máx. 2 MB<br>Recomendado: 200×200 px<br>Aparece en libretas, certificados y cabeceras</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATOS INSTITUCIONALES -->
+      <div>
+        <div class="sec-label">Datos de la institución educativa · Información registrada en MINEDU</div>
+        <div class="form-grid-wf">
+          <div class="field-wf">
+            <div class="field-label">Código modular</div>
+            <div class="field-input ro">0857433</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">DRE</div>
+            <div class="field-input ro">1502 – DRE Lima Provincias</div>
+          </div>
+          <div class="field-wf form-full-wf">
+            <div class="field-label">Nombre de la institución</div>
+            <div class="field-input ro">I.E. 0 20147 ELADIO HURTADO VICENTE</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">UGEL</div>
+            <div class="field-input ro">150201 – UGEL 08 Cañete</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Nivel educativo</div>
+            <div class="field-input ro">Secundaria</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Gestión</div>
+            <div class="field-input ro">Pública – Sector Educación</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Dirección *</div>
+            <div class="field-input ro">Av. Bolognesi 234, Cañete</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACTO -->
+      <div>
+        <div class="sec-label">Contacto administrativo</div>
+        <div class="form-grid-wf">
+          <div class="field-wf">
+            <div class="field-label">Director</div>
+            <div class="field-input ro">Quiroz Montoya, Luis Augusto</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Resolución de la I.E.</div>
+            <div class="field-input">R.D. Nº 147-92</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Teléfono</div>
+            <div class="field-input">01-2842100</div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Página Web</div>
+            <div class="field-input">www.google.com </div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Género</div>
+            <div class="field-select">Mixto <span>▾</span></div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Correo</div>
+            <div class="field-input">jecspaul1209@hotmail.com</div>
+          </div>
+        </div>
+        
+        <div class="btn-row">
+          <div class="btn-wf btn-primary-wf">Guardar cambios</div>
+          <div class="btn-wf">Cancelar</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>

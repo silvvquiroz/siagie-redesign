@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Calificaciones / Generar libretas de notas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f2ed;font-family:'Balsamiq Sans',cursive;color:#1a1a1a;padding:32px}
+  
+  .page-title{font-size:13px;color:#666;margin-bottom:8px;letter-spacing:0.5px}
+  h1.wf-title{font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+  .wf-subtitle{font-size:13px;color:#888;margin-bottom:32px}
+
+  .browser{border:2.5px solid #1a1a1a;border-radius:6px;overflow:hidden;background:white}
+  .browser-bar{background:#e8e4dc;border-bottom:2px solid #1a1a1a;padding:8px 12px;display:flex;align-items:center;gap:8px}
+  .browser-dots{display:flex;gap:5px}
+  .browser-dot{width:10px;height:10px;border-radius:50%;background:#aaa;border:1.5px solid #888}
+  .browser-url{flex:1;background:white;border:1.5px solid #aaa;border-radius:3px;padding:3px 8px;font-size:11px;color:#666;margin:0 8px}
+  
+  
+  .layout{display:grid;grid-template-columns:190px 1fr;min-height:600px}
+  .sidebar-wf{background:#f0ede6;border-right:2px solid #1a1a1a;padding:0}
+  .sb-logo{padding:14px 12px;border-bottom:2px solid #1a1a1a;display:flex;align-items:center;gap:8px}
+  .sb-logo-box{width:28px;height:28px;border:2px solid #1a1a1a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:white}
+  .sb-logo-txt{font-size:14px;font-weight:700}
+  .sb-school{padding:10px 12px;border-bottom:2px solid #1a1a1a;font-size:10px;color:#555;line-height:1.5}
+  .sb-school strong{color:#1a1a1a;font-size:11px;display:block;margin-bottom:3px}
+  .sb-nav-section{padding:10px 12px 4px;font-size:9px;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+  .sb-nav-item{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:12px;color:#333;border-left:3px solid transparent;cursor:default}
+  .sb-nav-item.active{background:rgba(0,0,0,0.08);border-left:3px solid #1a1a1a;font-weight:700;color:#1a1a1a}
+  .sb-nav-icon{width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px}
+  .sb-user{padding:10px 12px;border-top:2px solid #1a1a1a;display:flex;align-items:center;gap:8px;margin-top:auto}
+  .sb-avatar{width:26px;height:26px;border:2px solid #1a1a1a;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+
+  .topbar-wf{background:#faf8f4;border-bottom:2px solid #1a1a1a;padding:10px 20px;display:flex;align-items:center;gap:12px}
+  .page-breadcrumb{flex:1}
+  .page-breadcrumb .pg-title{font-size:15px;font-weight:700}
+  .page-breadcrumb .pg-sub{font-size:10px;color:#888}
+  .tb-search{border:1.5px solid #aaa;border-radius:3px;padding:5px 10px;font-family:inherit;font-size:11px;width:160px;color:#999;background:white}
+  .tb-icon{width:28px;height:28px;border:1.5px solid #aaa;border-radius:3px;background:white;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+  .content-wf{padding:18px 20px;background:white;display:flex;flex-direction:column;gap:16px}
+
+  .tabs-wf{display:flex;gap:0;border-bottom:2px solid #ddd}
+  .tab-wf{padding:8px 18px;font-size:12px;font-family:inherit;color:#888;background:none;border:none;border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:default}
+  .tab-wf.active{color:#1a1a1a;border-bottom:2.5px solid #1a1a1a;font-weight:700}
+
+  .sec-label{font-size:10px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1.5px solid #ddd;padding-bottom:6px;margin-bottom:12px}
+
+  .form-grid-wf{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .field-wf{display:flex;flex-direction:column;gap:4px}
+  .field-label{font-size:10px;color:#555;font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
+  .field-input{border:1.5px solid #aaa;border-radius:3px;padding:7px 10px;font-size:12px;font-family:inherit;color:#333;background:#fafafa}
+  .field-select{border:1.5px solid #aaa;border-radius:3px;padding:7px 10px;font-size:12px;font-family:inherit;color:#333;background:#fafafa;display:flex;justify-content:space-between;align-items:center}
+
+  .btn-wf{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border:2px solid #1a1a1a;border-radius:3px;font-size:12px;font-family:inherit;font-weight:700;cursor:default;background:white}
+  .btn-primary-wf{background:#1a1a1a;color:white}
+  .btn-row{display:flex;gap:8px;align-items:center;margin-top:14px}
+
+  .table-wf{width:100%;border-collapse:collapse;font-size:11px}
+  .table-wf th{text-align:left;padding:7px 10px;background:#f0ede6;border:1.5px solid #ccc;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;color:#555}
+  .table-wf td{padding:8px 10px;border:1px solid #ddd;vertical-align:middle}
+  .table-wf tr:nth-child(even) td{background:#fafaf8}
+
+  .annotation{display:flex;align-items:flex-start;gap:6px;font-size:10px;color:#e08000;font-style:italic;margin-top:6px}
+  .ann-num{background:#e08000;color:white;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;font-style:normal}
+
+  .card-wf{border:2px solid #1a1a1a;border-radius:4px;padding:16px;margin-bottom:14px}
+  .card-title{font-size:13px;font-weight:700;margin-bottom:14px;color:#1a1a1a}
+  .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+
+  .legend{margin-top:32px;border:1.5px dashed #aaa;border-radius:4px;padding:14px 16px;background:#faf8f4}
+  .legend h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#555;margin-bottom:8px}
+  .legend-items{display:flex;flex-direction:column;gap:6px}
+  .legend-item{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#333}
+  .legend-num{background:#e08000;color:white;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+  .hint-text{font-size:10px;color:#888;font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="page-title">SIAGIE — Rediseño de Plataforma</div>
+<h1 class="wf-title">Calificaciones - Generar libretas de notas</h1>
+<div class="wf-subtitle">Wireframe · Generación de libretas / actas de evaluación en PDF</div>
+
+<div class="browser">
+  <div class="browser-bar">
+    <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
+    <div class="browser-url">siagie.minedu.gob.pe/calificaciones/libretas</div>
+  </div>
+
+  <div class="topbar-wf">
+    <div class="page-breadcrumb">
+      <div class="pg-title">Calificaciones</div>
+      <div class="pg-sub">SIAGIE · Notas y libretas de evaluación</div>
+    </div>
+    <input class="tb-search" placeholder="x  Buscar..." readonly>
+    <div class="tb-icon">x</div>
+    <div class="tb-icon">x</div>
+  </div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar-wf" style="display:flex;flex-direction:column">
+      <div class="sb-logo"><div class="sb-logo-box">S</div><div><div class="sb-logo-txt">SIAGIE</div><div style="font-size:9px;color:#888">Año escolar 2026</div></div></div>
+      <div class="sb-school"><strong>I.E. 0 20147 Eladio Hurtado Vicente</strong>Secundaria · UGEL 08 Cañete</div>
+      <div class="sb-nav-section">Principal</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Inicio</div>
+      <div class="sb-nav-item active"><div class="sb-nav-icon">x</div>Administración IE</div>
+      <div class="sb-nav-section">Gestión</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Personal</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Estudiantes</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Matrícula</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Calificaciones</div>
+      <div class="sb-nav-section">Recursos</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Materiales</div>
+      <div class="sb-nav-item"><div class="sb-nav-icon">x</div>Mi Certificado</div>
+      <div style="margin-top:auto">
+        <div class="sb-user">
+          <div class="sb-avatar">QM</div>
+          <div style="font-size:10px;line-height:1.4"><strong>Quiroz Montoya</strong><div style="color:#888">Director</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-wf">
+
+      <!-- TABS -->
+      <div class="tabs-wf">
+        <div class="tab-wf">Subir calificaciones</div>
+        <div class="tab-wf active">Generar actas de evaluación</div>
+        <div class="tab-wf">Reportes de evaluación</div>
+      </div>
+
+      <!-- CARD: CONFIGURACIÓN -->
+      <div class="card-wf">
+        <div class="card-title">Generar actas de evaluación</div>
+        <br>
+        <div class="form-grid-wf">
+          <div class="field-wf">
+            <div class="field-label">Diseño curricular *</div>
+            <div class="field-select">--- <span>▾</span></div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Formato de libreta *</div>
+            <div class="field-select">Libreta EBR — Bimestral <span>▾</span></div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Período *</div>
+            <div class="field-select">1er Bimestre <span>▾</span></div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Grado *</div>
+            <div class="field-select">3° Secundaria <span>▾</span></div>
+          </div>
+          <div class="field-wf">
+            <div class="field-label">Sección *</div>
+            <div class="field-select">A <span>▾</span></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-wf btn-primary-wf">Generar actas</div>
+          <div class="hint-text">Se generará un PDF individual por cada estudiante</div>
+        </div>
+      </div>
+
+      <!-- CARD: ACTAS GENERADAS -->
+      <div class="card-wf">
+        <div class="card-header">
+          <div class="card-title" style="margin-bottom:0">Actas generadas</div>
+          <div class="btn-wf">⬇ Descargar todas (ZIP)</div>
+        </div>
+        <br>
+        <table class="table-wf">
+          <thead>
+            <tr>
+              <th>Estudiante</th>
+              <th>Grado / Secc.</th>
+              <th>Período</th>
+              <th>Formato</th>
+              <th>Generado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>García Torres, Ana Lucía</td>
+              <td>3° A</td>
+              <td>1er Bimestre</td>
+              <td>Libreta EBR Bimestral</td>
+              <td>10/05/2026</td>
+              <td><div class="btn-wf" style="padding:4px 10px;font-size:10px">Descargar PDF</div></td>
+            </tr>
+            <tr>
+              <td>Ramos Huanca, Miguel A.</td>
+              <td>3° A</td>
+              <td>1er Bimestre</td>
+              <td>Libreta EBR Bimestral</td>
+              <td>10/05/2026</td>
+              <td><div class="btn-wf" style="padding:4px 10px;font-size:10px">Descargar PDF</div></td>
+            </tr>
+            <tr>
+              <td>Torres Mendoza, Paola E.</td>
+              <td>3° A</td>
+              <td>1er Bimestre</td>
+              <td>Libreta EBR Bimestral</td>
+              <td>10/05/2026</td>
+              <td><div class="btn-wf" style="padding:4px 10px;font-size:10px">Descargar PDF</div></td>
+            </tr>
+            <tr style="background:#f4f2ed">
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
